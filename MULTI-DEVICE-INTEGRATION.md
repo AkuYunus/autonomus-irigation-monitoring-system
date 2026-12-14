@@ -38,3 +38,11 @@ Topic `SmartIrr/config/pompa1` (9 kolom, berlaku ke semua perangkat) masih dibac
 - ACL EMQX: user website harus boleh publish `SmartIrr/cmd/#` dan subscribe `SmartIrr/stat/#`, `SmartIrr/Conn/#`, `SmartIrr/info/#`, `SmartIrr/status/#`; user ESP32 kebalikannya.
 - Kredensial MQTT/ThingSpeak di firmware sebaiknya diganti (rotate) sebelum dibagikan atau di-commit.
 - `.env.local` hanya butuh `NEXT_PUBLIC_MQTT_*`; `EMQX_*` dan `SUPABASE_*` tidak dipakai lagi.
+
+## Pasang sebagai aplikasi (PWA)
+1. Deploy website (mis. Vercel) dengan HTTPS dan isi `NEXT_PUBLIC_MQTT_*` di pengaturan environment hosting.
+2. Buka URL di **Chrome Android** → menu ⋮ → **Install app** / **Add to Home screen**. Ikon muncul di layar utama, berjalan layar penuh tanpa address bar.
+3. Perintah suara tetap berfungsi (memakai Chrome); izinkan akses mikrofon.
+- Service worker (`public/sw.js`) hanya mem-cache aset statis dan kerangka halaman; data MQTT tidak pernah di-cache. Aktif hanya pada build produksi (`npm run build && npm start`), bukan `next dev`.
+- Setelah deploy ulang dengan perubahan besar, bila tampilan lama masih muncul: tutup aplikasi sepenuhnya lalu buka lagi, atau naikkan `VERSION` di `public/sw.js`.
+- Browser yang tidak mendukung pemasangan (mis. HTTP biasa tanpa HTTPS) tetap bisa membuka website seperti biasa.
